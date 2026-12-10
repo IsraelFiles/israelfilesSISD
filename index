@@ -1,1 +1,142 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISRAEL FILES</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f8fa;
+            color: #252a34;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 65px 25px;
+        }
+
+        header {
+            margin-bottom: 45px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin: 0 0 10px;
+        }
+
+        header p {
+            color: #737b89;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .description {
+            margin-bottom: 45px;
+        }
+
+        .description h2,
+        .documents h2 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .description p {
+            color: #626b78;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .documents {
+            margin-top: 35px;
+        }
+
+        .documents h2 {
+            margin-bottom: 18px;
+        }
+
+        .documents ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid #e3e6eb;
+        }
+
+        .documents li {
+            border-bottom: 1px solid #e3e6eb;
+        }
+
+        .documents a {
+            display: block;
+            padding: 15px 12px;
+            color: #2864a5;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .documents a:hover {
+            background: #edf1f6;
+            color: #174477;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e3e6eb;
+            color: #9299a4;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Israel Files</h1>
+
+        </header>
+
+        <section class="description">
+
+            <p>
+                
+                
+            </p>
+        </section>
+
+        <section class="documents">
+            <h2>Available PDFs</h2>
+
+            <ul>
+                <li><a href="pdfs/IMG_20261210_164507.pdf">Evidence1.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164507_1.pdf">Evidence2.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164507_2.pdf">Evidence3.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164507_3.pdf">Evidence4.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164507_4.pdf">Evidence5.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164507_5.pdf">Evidence6.pdf</a></li>
+                <li><a href="pdfs/IMG_20261210_164508.pdf">Evidence7.pdf</a></li>
+            </ul>
+        </section>
+
+        <footer>
+        </footer>
+
+    </div>
+
+</body>
+</html>
