@@ -3,196 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Israel Files | Home</title>
+
+    <title>Israel Files</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
             margin: 0;
-            background: #f7f8fa;
-            color: #252a34;
+            background: #eeeeee;
+            color: #333333;
             font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        .topbar {
+            background: white;
+            color: white;
+            padding: 17px 0;
+        }
+
+        .topbar-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        .topbar p {
+            margin: 5px 0 0;
+            color: #c8d3df;
+            font-size: 12px;
+        }
+
+        nav {
+            background: #ffffff;
+            border-bottom: 1px solid #cccccc;
+            padding: 12px 0;
+        }
+
+        .nav-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        nav a {
+            color: #286090;
+            text-decoration: none;
+            margin-right: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
         }
 
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 45px 25px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
         }
 
-        header h1 {
-            font-size: 32px;
-            font-weight: 600;
-            letter-spacing: -1px;
-            margin: 0 0 10px;
+        .content {
+            background: white;
+            border: 1px solid #d5d5d5;
+            padding: 22px;
         }
 
-        header p {
-            color: #737b89;
-            font-size: 14px;
-            margin: 0;
+        h2 {
+            color: #333333;
+            font-size: 21px;
+            font-weight: normal;
+            border-bottom: 1px solid #dddddd;
+            padding-bottom: 10px;
+            margin-top: 0;
         }
 
-        .description {
-            margin-bottom: 45px;
-        }
-
-        .description h2,
-        .documents h2 {
-            font-size: 19px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .description p {
-            color: #626b78;
-            font-size: 15px;
-            line-height: 1.7;
-            max-width: 700px;
+        .welcome {
+            line-height: 1.6;
+            margin-bottom: 30px;
         }
 
         .documents {
-            margin-top: 35px;
+            margin-top: 15px;
+            border: 1px solid #dddddd;
         }
 
-        .documents h2 {
-            margin-bottom: 18px;
+        .document {
+            padding: 13px 15px;
+            border-bottom: 1px solid #dddddd;
         }
 
-        .documents ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            border-top: 1px solid #e3e6eb;
+        .document:last-child {
+            border-bottom: none;
         }
 
-        .documents li {
-            border-bottom: 1px solid #e3e6eb;
+        .document a {
+            color: #337ab7;
+            text-decoration: none;
+            font-weight: bold;
         }
 
-        .documents a {
+        .document a:hover {
+            color: #23527c;
+            text-decoration: underline;
+        }
+
+        .document small {
             display: block;
-            padding: 15px 12px;
-            color: #2864a5;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background 0.15s, color 0.15s;
+            margin-top: 5px;
+            color: #888888;
+            font-size: 12px;
         }
 
-        .documents a:hover {
-            background: #edf1f6;
-            color: #174477;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        .main-header {
-            background: white;
-            border-bottom: 1px solid #e3e6eb;
-            padding: 18px 30px;
-        }
-
-        .header-content {
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .main-header h1 {
-            font-size: 22px;
-            margin: 0;
-            color: #252a34;
-        }
-
-        .main-header nav {
-            display: flex;
-            gap: 25px;
-        }
-
-        .main-header nav a {
-            color: #626b78;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .main-header nav a:hover {
-            color: #2864a5;
-        }
-
-        .outline-sectionp {
-            border: 2.5px solid red;
-            padding: 15px;
-            padding-top: 0;
-            padding-bottom: 0;
-            border-radius: 0;
-            margin: 0;
+        .notice {
+            background: #f7f7f7;
+            border: 1px solid #dddddd;
+            padding: 14px;
+            margin-top: 25px;
+            line-height: 1.6;
+            color: #555555;
         }
 
         footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid #e3e6eb;
-            color: #9299a4;
+            background: #263f5c;
+            color: #cccccc;
+            padding: 20px 0;
+            margin-top: 35px;
             font-size: 12px;
+        }
+
+        .footer-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        footer p {
+            margin: 4px 0;
         }
     </style>
 </head>
 
 <body>
 
-    <header class="main-header">
-        <div class="header-content">
+    <div class="topbar">
+        <div class="topbar-content">
+        </div>
+    </div>
 
-            <nav>
-                <a href="index.html"><strong>| Home |</strong></a>
-                <a href="info.html"><strong>| Info |</strong></a>
-            </nav>
-
-            <h1>Israel Files | Home</h1>
+    <nav>
+        <div class="nav-content">
 
         </div>
-    </header>
+    </nav>
 
     <div class="container">
 
-        <div class="outline-sectionp">
-            <section class="description">
-                <p>
-                    <h2><strong>Before you continue, Read!</strong></h2><br><br>
-                bets2213 was groomed by Israel on <a href="https://en.wikipedia.org/wiki/Discord">Discord</a><br>
-                bets2213: first name is Betsy, 8th grader at the time<br><br>
-                Israel was a Junior (11th grade) at the time.
-                </p>
-            </section>
-        </div>
+        <div class="content">
 
-        <section class="documents">
+            
+                <h2>Israel Files</h2>
+
+
             <h2>Available PDFs</h2>
 
-            <ul>
-                <li><a href="pdfs/IMG_20261210_164507.pdf">IMG_20261210_164507.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164507_1.pdf">IMG_20261210_164507_1.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164507_2.pdf">IMG_20261210_164507_2.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164507_3.pdf">IMG_20261210_164507_3.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164507_4.pdf">IMG_20261210_164507_4.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164507_5.pdf">IMG_20261210_164507_5.pdf</a></li>
-                <li><a href="pdfs/IMG_20261210_164508.pdf">IMG_20261210_164508.pdf</a></li>
-            </ul>
-        </section>
+            <div class="documents">
 
-        <footer>
-            All of these are unedited pdfs<br>
-            Every pdf listed above was once a png file. Converted to PDF.
-        </footer>
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507.pdf">IMG_20261210_164507.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507_1.pdf">IMG_20261210_164507_1.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507_2.pdf">IMG_20261210_164507_2.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507_3.pdf">IMG_20261210_164507_3.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507_4.pdf">IMG_20261210_164507_4.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164507_5.pdf">IMG_20261210_164507_5.pdf</a>
+                </div>
+
+                <div class="document">
+                    <a href="pdfs/IMG_20261210_164508.pdf">IMG_20261210_164508.pdf</a>
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
-
 </body>
 </html>
