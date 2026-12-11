@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Israel Files</title>
+    <title>Israel Files | Home</title>
 
     <style>
         * {
@@ -18,13 +18,9 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 65px 25px;
-        }
-
-        header {
-            margin-bottom: 45px;
+            padding: 45px 25px;
         }
 
         header h1 {
@@ -95,13 +91,48 @@
             text-decoration: none;
         }
 
+        .main-header {
+            background: white;
+            border-bottom: 1px solid #e3e6eb;
+            padding: 18px 30px;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main-header h1 {
+            font-size: 22px;
+            margin: 0;
+            color: #252a34;
+        }
+
+        .main-header nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-header nav a {
+            color: #626b78;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .main-header nav a:hover {
+            color: #2864a5;
+        }
+
         .outline-sectionp {
             border: 2.5px solid red;
             padding: 15px;
-            padding-top: 0px;
-            padding-bottom: 0px;
-            border-radius: 0px;
-            margin: 0px 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-radius: 0;
+            margin: 0;
         }
 
         footer {
@@ -116,24 +147,32 @@
 
 <body>
 
+    <header class="main-header">
+        <div class="header-content">
+
+            <nav>
+                <a href="index.html"><strong>| Home |</strong></a>
+                <a href="info.html"><strong>| Info |</strong></a>
+            </nav>
+
+            <h1>Israel Files | Home</h1>
+
+        </div>
+    </header>
+
     <div class="container">
 
-        <header>
-            <h1>Israel Files</h1>
-
-        </header>
-
         <div class="outline-sectionp">
-        <section class="description">
-            <p>
-                <h2><strong>Before you continue, Read!</strong></h2><br><br>
-                bets2213 was groomed by Israel on the app <a href="https://en.wikipedia.org/wiki/Discord">Discord</a><br>
-                bets2213 first name is Betsy, she was an 8th grader at the time<br><br>
-                Israel (groomer) was a Junior (11th grade) at the time.
-            </p>
-        </section>
-    </div>
-        
+            <section class="description">
+                <p>
+                    <h2><strong>Before you continue, Read!</strong></h2><br><br>
+                bets2213 was groomed by Israel on <a href="https://en.wikipedia.org/wiki/Discord">Discord</a><br>
+                bets2213: first name is Betsy, 8th grader at the time<br><br>
+                Israel was a Junior (11th grade) at the time.
+                </p>
+            </section>
+        </div>
+
         <section class="documents">
             <h2>Available PDFs</h2>
 
@@ -149,8 +188,8 @@
         </section>
 
         <footer>
-                All of these are unedited pdfs (was once png)<br>
-                Every image was once pngs but the file was converted to a pdf
+            All of these are unedited pdfs (was once png)<br>
+            Every image was once pngs but the file was converted to a pdf
         </footer>
 
     </div>
