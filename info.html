@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Israel Files | Info</title>
+
+    <title>Israel Files</title>
+    <link rel="icon" type="image/jpeg" href="pdfs/IMG-20261210_192427.jpg">
 
     <style>
         * {
@@ -13,173 +14,379 @@
 
         body {
             margin: 0;
-            background: #f7f8fa;
-            color: #252a34;
+            background: #f1f4f8;
+            color: #263445;
             font-family: Arial, Helvetica, sans-serif;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 45px 25px;
-        }
-
-        header h1 {
-            font-size: 32px;
-            font-weight: 600;
-            letter-spacing: -1px;
-            margin: 0 0 10px;
-        }
-
-        header p {
-            color: #737b89;
-            font-size: 14px;
-            margin: 0;
-        }
-
-        .description {
-            margin-bottom: 45px;
-        }
-
-        .description h2,
-        .documents h2 {
-            font-size: 19px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .description p {
-            color: #626b78;
-            font-size: 15px;
-            line-height: 1.7;
-            max-width: 700px;
-        }
-
-        .documents {
-            margin-top: 35px;
-        }
-
-        .documents h2 {
-            margin-bottom: 18px;
-        }
-
-        .documents ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            border-top: 1px solid #e3e6eb;
-        }
-
-        .documents li {
-            border-bottom: 1px solid #e3e6eb;
-        }
-
-        .documents a {
-            display: block;
-            padding: 15px 12px;
-            color: #2864a5;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background 0.15s, color 0.15s;
-        }
-
-        .documents a:hover {
-            background: #edf1f6;
-            color: #174477;
+            line-height: 1.6;
         }
 
         a {
+            color: inherit;
             text-decoration: none;
         }
 
-        .main-header {
-            background: white;
-            border-bottom: 1px solid #e3e6eb;
-            padding: 18px 30px;
+        .header {
+            background: #172638;
+            color: white;
+            padding: 38px 7%;
         }
 
         .header-content {
-            max-width: 1100px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header-label {
+            color: #9db4cc;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin: 8px 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #c1ccda;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e1e7ee;
+            padding: 0 7%;
+        }
+
+        .nav-content {
+            max-width: 1250px;
             margin: auto;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 30px;
+            min-height: 55px;
         }
 
-        .main-header h1 {
-            font-size: 22px;
-            margin: 0;
-            color: #252a34;
+        .nav-content a {
+            color: #526174;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.2s;
         }
 
-        .main-header nav {
-            display: flex;
+        .nav-content a:hover {
+            color: #2463a6;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
             gap: 25px;
+            align-items: start;
         }
 
-        .main-header nav a {
-            color: #626b78;
-            text-decoration: none;
+        .main-content {
+            min-width: 0;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e3e8ef;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(25, 45, 70, 0.04);
+        }
+
+        .panel-header {
+            padding: 21px 25px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 19px;
+            color: #203247;
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #8290a1;
+        }
+
+        .panel-body {
+            padding: 24px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: bold;
+            color: #607186;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 13px;
+        }
+
+        details {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            background: #fff;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        details:hover {
+            border-color: #bdcbdc;
+        }
+
+        details[open] {
+            border-color: #b7c9df;
+            box-shadow: 0 3px 10px rgba(30, 70, 110, 0.05);
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 14px;
+            font-weight: bold;
+            color: #34465b;
+            user-select: none;
         }
 
-        .main-header nav a:hover {
-            color: #2864a5;
+        summary::-webkit-details-marker {
+            display: none;
         }
 
-        .outline-sectionp {
-            border: 2.5px solid red;
+        summary::after {
+            content: "+";
+            color: #71859b;
+            font-size: 21px;
+            font-weight: normal;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        .dropdown-content {
+            padding: 3px 18px 18px;
+            border-top: 1px solid #edf0f4;
+            animation: dropdownOpen 0.2s ease;
+        }
+
+        @keyframes dropdownOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .document-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
             padding: 15px;
-            padding-top: 0;
-            padding-bottom: 0;
-            border-radius: 0;
+            border: 1px solid #e5eaf0;
+            border-radius: 9px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .document-card:hover {
+            border-color: #9bb6d4;
+            background: #f8fbff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 90, 0.06);
+        }
+
+        .pdf-icon {
+            width: 42px;
+            height: 45px;
+            border-radius: 7px;
+            background: #fff0ef;
+            color: #d64b45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .document-info {
+            min-width: 0;
+        }
+
+        .document-info strong {
+            display: block;
+            font-size: 13px;
+            color: #30445a;
+            overflow-wrap: anywhere;
+        }
+
+        .document-info span {
+            font-size: 11px;
+            color: #8996a5;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-panel {
+            background: white;
+            border: 1px solid #e3e8ef;
+            border-radius: 12px;
+            padding: 21px;
+            box-shadow: 0 3px 12px rgba(25, 45, 70, 0.04);
+        }
+
+        .side-panel h3 {
+            font-size: 15px;
+            color: #263b52;
+            margin: 0 0 12px;
+        }
+
+        .side-panel p {
+            color: #718094;
+            font-size: 13px;
             margin: 0;
         }
 
-        footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid #e3e6eb;
-            color: #9299a4;
+        .side-link {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4;
+            color: #52677e;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .side-link:last-child {
+            border-bottom: none;
+        }
+
+        .side-link:hover {
+            color: #2463a6;
+        }
+
+        .pdf-preview {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: #f8fafc;
+        }
+
+        .update-list {
+            padding-left: 20px;
+            margin: 0;
+            color: #627286;
+            font-size: 13px;
+        }
+
+        .update-list li {
+            padding: 5px 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            background: #172638;
+            color: #aebdce;
+            text-align: center;
+            padding: 23px;
             font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header {
+                padding: 30px 22px;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .navbar {
+                padding: 0 22px;
+            }
+
+            .nav-content {
+                gap: 20px;
+                flex-wrap: wrap;
+                padding: 12px 0;
+            }
+
+            .container {
+                padding: 0 14px;
+                margin-top: 20px;
+            }
+
+            .panel-body {
+                padding: 17px;
+            }
+
+            .document-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: flex;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header class="main-header">
+    <header class="header">
         <div class="header-content">
-
-            <nav>
-                <a href="index.html"><strong>| Home |</strong></a>
-                <a href="info.html"><strong>| Info |</strong></a>
-            </nav>
-
-            <h1>Israel Files | Info</h1>
-
+            <h1>Israel Files</h1>
+            <p>A page for exposing Israel.</p>
         </div>
     </header>
 
-    <div class="container">
-
-        <div class="outline-sectionp">
-            <section class="description">
-                <p>
-                <strong>If you want to report a crime, Report <a href="https://www.justice.gov/action-center/report-crime-or-submit-complaint">here</a><strong><br><br><br>
-                    Info:<br>
-                    bets2213 was groomed by Israel on <a href="https://en.wikipedia.org/wiki/Discord">Discord</a><br>
-                    bets2213: first name is Betsy, 8th grader at the time<br>
-                    Israel was a Junior (11th grade) at the time.
-                </p>
-            </section>
-        </div>
-
-        <footer>
-
-        </footer>
-
-    </div>
+    <footer class="footer">
+        Israel Files
+    </footer>
 
 </body>
 </html>
