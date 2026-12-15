@@ -4,225 +4,613 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Israel Files</title>
+    <title>Israel Files | Archive</title>
     <link rel="icon" type="image/jpeg" href="pdfs/IMG-20261210_192427.jpg">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            background: #eeeeee;
-            color: #333333;
+            background: #f1f4f8;
+            color: #263445;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
+            line-height: 1.6;
         }
 
-        .topbar {
-            background: white;
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .header {
+            background: #172638;
             color: white;
-            padding: 17px 0;
+            padding: 38px 7%;
         }
 
-        .topbar-content {
-            width: 90%;
-            max-width: 1100px;
+        .header-content {
+            max-width: 1250px;
             margin: auto;
         }
 
-        .topbar h1 {
-            margin: 0;
-            font-size: 25px;
-            font-weight: normal;
-        }
-
-        .topbar p {
-            margin: 5px 0 0;
-            color: #c8d3df;
+        .header-label {
+            color: #9db4cc;
             font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        nav {
-            background: #ffffff;
-            border-bottom: 1px solid #cccccc;
-            padding: 12px 0;
+        .header h1 {
+            font-size: 36px;
+            margin: 8px 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #c1ccda;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e1e7ee;
+            padding: 0 7%;
         }
 
         .nav-content {
-            width: 90%;
-            max-width: 1100px;
+            max-width: 1250px;
             margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            min-height: 55px;
         }
 
-        nav a {
-            color: #286090;
-            text-decoration: none;
-            margin-right: 22px;
-            font-size: 14px;
+        .nav-content a {
+            color: #526174;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.2s;
         }
 
-        nav a:hover {
-            text-decoration: underline;
+        .nav-content a:hover {
+            color: #2463a6;
         }
 
         .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: 25px auto;
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 25px;
+            align-items: start;
         }
 
-        .content {
+        .main-content {
+            min-width: 0;
+        }
+
+        .panel {
             background: white;
-            border: 1px solid #d5d5d5;
-            padding: 22px;
+            border: 1px solid #e3e8ef;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(25, 45, 70, 0.04);
         }
 
-        h2 {
-            color: #333333;
+        .panel-header {
+            padding: 21px 25px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 19px;
+            color: #203247;
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #8290a1;
+        }
+
+        .panel-body {
+            padding: 24px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: bold;
+            color: #607186;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 13px;
+        }
+
+        details {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            background: #fff;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        details:hover {
+            border-color: #bdcbdc;
+        }
+
+        details[open] {
+            border-color: #b7c9df;
+            box-shadow: 0 3px 10px rgba(30, 70, 110, 0.05);
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34465b;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            color: #71859b;
             font-size: 21px;
             font-weight: normal;
-            border-bottom: 1px solid #dddddd;
-            padding-bottom: 10px;
-            margin-top: 0;
         }
 
-        .welcome {
-            line-height: 1.6;
-            margin-bottom: 30px;
+        details[open] summary::after {
+            content: "−";
         }
 
-        .documents {
-            margin-top: 15px;
-            border: 1px solid #dddddd;
+        .dropdown-content {
+            padding: 3px 18px 18px;
+            border-top: 1px solid #edf0f4;
+            animation: dropdownOpen 0.2s ease;
         }
 
-        .document {
-            padding: 13px 15px;
-            border-bottom: 1px solid #dddddd;
+        @keyframes dropdownOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .document:last-child {
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .document-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            border: 1px solid #e5eaf0;
+            border-radius: 9px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .document-card:hover {
+            border-color: #9bb6d4;
+            background: #f8fbff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 90, 0.06);
+        }
+
+        .pdf-icon {
+            width: 42px;
+            height: 45px;
+            border-radius: 7px;
+            background: #fff0ef;
+            color: #d64b45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .document-info {
+            min-width: 0;
+        }
+
+        .document-info strong {
+            display: block;
+            font-size: 13px;
+            color: #30445a;
+            overflow-wrap: anywhere;
+        }
+
+        .document-info span {
+            font-size: 11px;
+            color: #8996a5;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-panel {
+            background: white;
+            border: 1px solid #e3e8ef;
+            border-radius: 12px;
+            padding: 21px;
+            box-shadow: 0 3px 12px rgba(25, 45, 70, 0.04);
+        }
+
+        .side-panel h3 {
+            font-size: 15px;
+            color: #263b52;
+            margin: 0 0 12px;
+        }
+
+        .side-panel p {
+            color: #718094;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .side-link {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4;
+            color: #52677e;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .side-link:last-child {
             border-bottom: none;
         }
 
-        .document a {
-            color: #337ab7;
-            text-decoration: none;
-            font-weight: bold;
+        .side-link:hover {
+            color: #2463a6;
         }
 
-        .document a:hover {
-            color: #23527c;
-            text-decoration: underline;
+        .pdf-preview {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: #f8fafc;
         }
 
-        .document small {
-            display: block;
-            margin-top: 5px;
-            color: #888888;
+        .update-list {
+            padding-left: 20px;
+            margin: 0;
+            color: #627286;
+            font-size: 13px;
+        }
+
+        .update-list li {
+            padding: 5px 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            background: #172638;
+            color: #aebdce;
+            text-align: center;
+            padding: 23px;
             font-size: 12px;
         }
 
-        .notice {
-            background: #f7f7f7;
-            border: 1px solid #dddddd;
-            padding: 14px;
-            margin-top: 25px;
-            line-height: 1.6;
-            color: #555555;
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
-        footer {
-            background: #263f5c;
-            color: #cccccc;
-            padding: 20px 0;
-            margin-top: 35px;
-            font-size: 12px;
-        }
+        @media (max-width: 550px) {
+            .header {
+                padding: 30px 22px;
+            }
 
-        .footer-content {
-            width: 90%;
-            max-width: 1100px;
-            margin: auto;
-        }
+            .header h1 {
+                font-size: 29px;
+            }
 
+            .navbar {
+                padding: 0 22px;
+            }
 
+            .nav-content {
+                gap: 20px;
+                flex-wrap: wrap;
+                padding: 12px 0;
+            }
 
-        footer p {
-            margin: 4px 0;
+            .container {
+                padding: 0 14px;
+                margin-top: 20px;
+            }
+
+            .panel-body {
+                padding: 17px;
+            }
+
+            .document-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: flex;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="topbar">
-        <div class="topbar-content">
-
+    <header class="header">
+        <div class="header-content">
+            <h1>Israel Files</h1>
+            <p>A page for exposing Israel.</p>
         </div>
-    </div>
+    </header>
 
-    <nav>
+    <nav class="navbar">
         <div class="nav-content">
-
+            <a href="index.html">Home</a>
+            <a href="#documents">PDFs</a>
+            <a href="#information">Information</a>
+            <a href="#updates">Updates</a>
         </div>
     </nav>
 
     <div class="container">
 
-        <div class="content">
+        <main class="main-content">
 
-            <div class="notice">
-                <h2>Information:</h2>
-                <h4><strong><p style="color: black;">Israel Campbell 17, had an online sexual relationship with 13 year old Betsy, reporters claim Betsy said she was "sexually harassed"<br>but we all know she wanted that.</strong></h4>
-                <br>
-            <strong>Do Not Interact with Israel Campbell</strong>
+            <section class="panel" id="documents">
+                <div class="panel-header">
+                    <h2>Exposal Section</h2>
+                </div>
+
+                <div class="panel-body">
+
+                    <h3 class="section-heading"></h3>
+
+                    <details>
+                        <summary>Information</summary>
+                        <div class="dropdown-content">
+                            <p>
+                                Israel Campbell 17, had an online sexual relationship with 13 year old Betsy, reporters claim Betsy said she was "sexually harassed", but we all know she wanted that.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Available PDFs</summary>
+                        <div class="dropdown-content">
+
+                            <div class="document-grid">
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #1</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507_1.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #2</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507_2.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #3</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507_3.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #4</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507_4.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #5</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164507_5.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #6</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_164508.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Discord SS #7</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/IMG_20261210_192427.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Israel Campbell Face Pic #1</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/Screenshot 2026-12-14 200545.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Israel Campbell Inmate Mug Shot</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/Screenshot 2026-12-14 200554.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Hardin County's Local Newsletter of Israel Campbell</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/Screenshot 2026-12-14 201134.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Backlash on Israel Campbell #1</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/Screenshot 2026-12-14 201143.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Backlash on Israel Campbell #2</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                                <a class="document-card" href="pdfs/Screenshot 2026-12-14 201105.pdf" target="_blank">
+                                    <div class="pdf-icon">PDF</div>
+                                    <div class="document-info">
+                                        <strong>Israel Campbell on KFDM News Facebook Page</strong>
+                                        <span>PDF document</span>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </section>
+
+            <section class="panel" id="information">
+                <div class="panel-header">
+                    <h2>Extra Information</h2>
+                    <p>The person in the featured PDF is Israel Campbell</p>
+                    <p>Full name: Israel David Campbell</p>
+                </div>
+
+                <div class="panel-body">
+
+                    <details>
+                        <summary>Reference Information</summary>
+                        <div class="dropdown-content">
+                            <p>
+                                The people in these files went to Silsbee High School.
+                            </p>
+                        </div>
+                    </details>
+
+                    <h3 class="section-heading">Featured PDF</h3>
+
+                    <iframe
+                        class="pdf-preview"
+                        src="pdfs/IMG_20261210_192427.pdf"
+                        title="Featured PDF document">
+                    </iframe>
+
+                </div>
+            </section>
+
+            <section class="panel" id="updates">
+                <div class="panel-header">
+                    <h2>Page Updates</h2>
+                    <p>Change-Logs</p>
+                </div>
+
+                <div class="panel-body">
+
+                    <details>
+                        <summary>Updates to This Page</summary>
+                        <div class="dropdown-content">
+                            <ol class="update-list">
+                                <li>Added an extra information section</li>
+                                <li>Added dropdown menus to organize content</li>
+                                <li>Separated information and PDF documents</li>
+                                <li>Added more materials of Israel Campbell, Count: 5</li>
+                                <li>Page redo/revamp</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="sidebar">
+
+            <div class="side-panel">
+                <h3>Navigate the page!</h3>
+
+                <a class="side-link" href="#documents">PDFs</a>
+                <a class="side-link" href="#information">Extra Information</a>
+                <a class="side-link" href="#updates">Page Updates</a>
             </div>
-            <br>
 
-            <hr><br>
-
-                <h2>Israel Files</h2>
-
-
-            <h2>Available PDFs</h2>
-
-            <div class="documents">
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507.pdf">IMG_20261210_164507.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507_1.pdf">IMG_20261210_164507_1.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507_2.pdf">IMG_20261210_164507_2.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507_3.pdf">IMG_20261210_164507_3.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507_4.pdf">IMG_20261210_164507_4.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164507_5.pdf">IMG_20261210_164507_5.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_164508.pdf">IMG_20261210_164508.pdf</a>
-                </div>
-
-                <div class="document">
-                    <a href="pdfs/IMG_20261210_192427.pdf">IMG_20261210_192427.pdf</a>
-                </div>
-
+            <div class="side-panel">
+                <h3>About this page</h3>
+                <p>
+                    Israel Campbell exposal.
+                </p>
             </div>
 
-        </div>
+        </aside>
 
     </div>
+
+    <footer class="footer">
+        Israel Files &bull; These files are allowed to be publicly downloaded and viewable
+    </footer>
+
 </body>
 </html>
